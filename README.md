@@ -1,5 +1,7 @@
-NLP-Document-Anonymization is a deep learning project designed to help users identify and mask personal information in documents before sharing them. Its goal is to reduce the risk of exposing sensitive details while keeping the text readable.
+# NLP-Document-Anonymization
 
-The project combines named entity recognition (NER) with pattern matching. A bidirectional LSTM trained on the portion of WikiNEuRal will identify people, organizations, and locations in context. Regular expressions will detect email addresses and phone numbers.
+NLP-Document-Anonymization is a deep learning project that aims to help users mask personal information in French and English documents before sharing them. The goal is to protect privacy while keeping the text readable.
 
-The planned interface will let users paste text or upload a plain text file, review highlighted passages, and correct any missed or incorrect detections. Users will decide which details to mask before downloading the edited document.
+The project will use named entity recognition (NER) to identify people, organizations, and locations in context. A bilingual BiLSTM trained on WikiNEuRal will be compared with a CRF baseline. Regular expressions will detect email addresses and phone numbers.
+
+The planned web interface will let users paste text or upload a `.txt` file, review highlighted passages, and correct mistakes or omissions. Users will choose what to mask before downloading the edited text as a `.txt` file.
