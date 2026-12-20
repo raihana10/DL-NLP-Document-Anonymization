@@ -1,0 +1,2 @@
+# Test runner. Email detection uses only the Python standard library.
+pytest
