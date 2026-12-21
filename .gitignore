@@ -1,0 +1,19 @@
+# Environnement
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Corpus WikiNEuRal : téléchargé automatiquement par discreta/donnees.py
+wikineural/
+
+# Modèles CRF (plusieurs centaines de Mo, recréables avec crf/entrainer_crf.py)
+modeles/crf_*
+
+# Prédictions et journaux d'entraînement (lourds, recréables) ; les scores et analyses restent versionnés
+resultats/**/*_predictions.jsonl
+resultats/**/log_*.txt
+
+# Images produites par le notebook à la racine
+/*.png
