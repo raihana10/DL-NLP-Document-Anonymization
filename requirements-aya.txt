@@ -1,2 +1,10 @@
-# Test runner. Email detection uses only the Python standard library.
-pytest
+# Windows CPU setup, from the project root in a clean virtual environment.
+# Install the CPU build first, then resolve the remaining dependencies from PyPI.
+# python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.14.1+cpu
+# python -m pip install -r requirements-aya.txt
+
+# Runtime for the PyTorch data pipeline. The public pin also matches 2.14.1+cpu.
+torch==2.14.1
+
+# Tests only
+pytest==9.2.0
