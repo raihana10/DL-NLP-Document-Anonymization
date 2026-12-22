@@ -1,0 +1,12 @@
+{
+  "nom": "c2_0.01",
+  "c1": 0.1,
+  "c2": 0.01,
+  "max_iter": 150,
+  "minfreq": 2,
+  "sous_ensemble": 0,
+  "evaluer_seulement": false,
+  "test": false,
+  "phrases_train": 100000,
+  "duree_min": 18.4
+}
