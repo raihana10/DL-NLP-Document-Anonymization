@@ -1,0 +1,27 @@
+# Tout ce qui n'est pas nécessaire pour faire tourner l'API reste hors de l'image
+.git
+.gitignore
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.vscode
+.idea
+
+# Données et expériences : seuls les poids du BiLSTM sont utiles en production
+wikineural/
+data/
+notebooks/
+resultats/
+rapport/
+tests/
+scripts/
+crf/
+analyse/
+modeles/crf_*
+
+Dockerfile
+docker-compose.yml
+render.yaml
+requirements-dev.txt
+*.md
