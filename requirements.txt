@@ -1,0 +1,8 @@
+# Dépendances de l'application (image Docker). Versions fixées pour un fonctionnement identique partout.
+# torch en version CPU : l'image reste légère et tourne sur le plan gratuit de Render (pas de GPU).
+# À aligner sur la version de torch utilisée pour entraîner le BiLSTM.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+fastapi==0.168.3
+uvicorn==0.58.0
+python-multipart==0.0.37
