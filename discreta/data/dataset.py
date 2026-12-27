@@ -7,6 +7,7 @@ import torch
 from torch.utils.data import Dataset
 
 from .labels import encode_labels
+from .partitions import SUPPORTED_SPLITS
 from .vocabulary import PAD_TOKEN, UNK_TOKEN, Vocabulary
 
 
@@ -25,8 +26,8 @@ def _validate_bio_transitions(tags: list[str], record_id: str) -> None:
 def validate_sentence_record(record: Mapping, *, strict_bio: bool = False) -> list[int]:
     """Validate one record and return its label IDs without changing annotations.
 
-    Preserving recognized but irregular transitions is a provisional default
-    pending the team's official annotation policy. Strict mode rejects them.
+    Use strict mode for the shared loader's repaired records. The default
+    preserves recognized but irregular transitions for unprocessed inputs.
     """
     if not isinstance(strict_bio, bool):
         raise TypeError("strict_bio must be a boolean")
@@ -41,7 +42,7 @@ def validate_sentence_record(record: Mapping, *, strict_bio: bool = False) -> li
             raise ValueError(f"Record {record_id!r} missing required field {field!r}")
     if not isinstance(record["lang"], str) or record["lang"] not in ("fr", "en"):
         raise ValueError(f"Record {record_id!r} has unsupported lang {record['lang']!r}")
-    if not isinstance(record["split"], str) or record["split"] not in ("train", "val", "test"):
+    if not isinstance(record["split"], str) or record["split"] not in SUPPORTED_SPLITS:
         raise ValueError(f"Record {record_id!r} has unsupported split {record['split']!r}")
 
     tokens, tags = record["tokens"], record["tags"]
@@ -117,6 +118,11 @@ class NERDataset(Dataset):
                     torch.tensor(label_ids, dtype=torch.long, device="cpu"),
                 )
             )
+
+    @property
+    def split(self) -> str | None:
+        """The validated partition name, or None for an empty dataset."""
+        return self._sentences[0].split if self._sentences else None
 
     @property
     def vocabulary_fingerprint(self) -> str:

@@ -8,13 +8,14 @@ from torch.utils.data import DataLoader
 
 from .collate import collate_ner_batch
 from .dataset import NERDataset
+from .partitions import SUPPORTED_SPLITS
 
 
 @dataclass(frozen=True, slots=True)
 class DataLoaderConfig:
     """CPU defaults. Opting into drop_last affects training only.
 
-    Validation and test always include every sentence. With workers on Windows,
+    All evaluation splits include every sentence. With workers on Windows,
     start iteration inside an if __name__ == "__main__" guard in scripts.
     """
 
@@ -37,23 +38,32 @@ class DataLoaderConfig:
             raise TypeError("drop_last must be a boolean")
 
 
+def _check_partition(dataset: NERDataset, split: str) -> None:
+    if not isinstance(dataset, NERDataset):
+        raise TypeError(f"{split} dataset must be an NERDataset instance")
+    if not len(dataset):
+        raise ValueError(f"{split} dataset cannot be empty")
+    if dataset.split != split:
+        raise ValueError(f"Expected split {split!r}, got {dataset.split!r}")
+
+
 def validate_vocabulary_compatibility(
     train_dataset: NERDataset,
     val_dataset: NERDataset,
     test_dataset: NERDataset | None = None,
+    *,
+    maroc_dataset: NERDataset | None = None,
 ) -> None:
-    """Check token ID agreement before using datasets together.
+    """Check partition roles and token ID agreement before using datasets together.
 
     Call with just train and val before building individual loaders for model
     selection. Matching mappings do not establish official training-data provenance.
     """
-    if not isinstance(train_dataset, NERDataset):
-        raise TypeError("train dataset must be an NERDataset instance")
-    for split, dataset in (("val", val_dataset), ("test", test_dataset)):
-        if split == "test" and dataset is None:
+    _check_partition(train_dataset, "train")
+    for split, dataset in (("val", val_dataset), ("test", test_dataset), ("maroc", maroc_dataset)):
+        if split != "val" and dataset is None:
             continue
-        if not isinstance(dataset, NERDataset):
-            raise TypeError(f"{split} dataset must be an NERDataset instance")
+        _check_partition(dataset, split)
         if dataset.vocabulary_fingerprint != train_dataset.vocabulary_fingerprint:
             raise ValueError(
                 f"Incompatible vocabulary mapping for {split} dataset. "
@@ -63,7 +73,7 @@ def validate_vocabulary_compatibility(
 
 def build_dataloader(
     dataset: NERDataset,
-    split: Literal["train", "val", "test"],
+    split: Literal["train", "val", "test", "maroc"],
     config: DataLoaderConfig | None = None,
 ) -> DataLoader:
     """Build one loader with a private generator that advances across epochs.
@@ -76,17 +86,9 @@ def build_dataloader(
         config = DataLoaderConfig()
     if not isinstance(config, DataLoaderConfig):
         raise TypeError("config must be a DataLoaderConfig instance")
-    if split not in ("train", "val", "test"):
-        raise ValueError("split must be 'train', 'val' or 'test'")
-    if not isinstance(dataset, NERDataset):
-        raise TypeError(f"{split} dataset must be an NERDataset instance")
-    if not len(dataset):
-        raise ValueError(f"{split} dataset cannot be empty")
-
-    # NERDataset enforces a single split at construction, so one lookup suffices.
-    actual = dataset[0]["split"]
-    if actual != split:
-        raise ValueError(f"Expected split {split!r}, got {actual!r}")
+    if split not in SUPPORTED_SPLITS:
+        raise ValueError(f"Unsupported split: {split!r}")
+    _check_partition(dataset, split)
 
     training = split == "train"
     if training and config.drop_last and len(dataset) < config.batch_size:
@@ -112,11 +114,18 @@ def build_dataloaders(
     val_dataset: NERDataset,
     test_dataset: NERDataset,
     config: DataLoaderConfig | None = None,
+    *,
+    maroc_dataset: NERDataset | None = None,
 ) -> dict[str, DataLoader]:
-    """Build independent loaders after checking that token IDs agree across splits."""
-    validate_vocabulary_compatibility(train_dataset, val_dataset, test_dataset)
-    return {
+    """Opt into maroc only for final evaluation, never for dropout selection."""
+    validate_vocabulary_compatibility(
+        train_dataset, val_dataset, test_dataset, maroc_dataset=maroc_dataset
+    )
+    loaders = {
         "train": build_dataloader(train_dataset, "train", config),
         "val": build_dataloader(val_dataset, "val", config),
         "test": build_dataloader(test_dataset, "test", config),
     }
+    if maroc_dataset is not None:
+        loaders["maroc"] = build_dataloader(maroc_dataset, "maroc", config)
+    return loaders
