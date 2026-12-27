@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "dropout": 0.3,
+      "epochs_recorded": 10,
+      "best_epoch": 7,
+      "at_best_epoch": {
+        "train_loss": 0.014467417859673681,
+        "val_loss": 0.10125945742582135,
+        "val_precision": 0.8444,
+        "val_recall": 0.7987,
+        "val_micro_f1": 0.8209,
+        "val_macro_f1": 0.8048,
+        "val_per_recall": 0.8095
+      },
+      "final_minus_best_micro_f1": -0.0068,
+      "lower_train_higher_val_loss_than_best": [
+        8,
+        9,
+        10
+      ],
+      "overfitting_signal": "Possible overfitting after the best epoch"
+    },
+    {
+      "dropout": 0.5,
+      "epochs_recorded": 10,
+      "best_epoch": 7,
+      "at_best_epoch": {
+        "train_loss": 0.020201787478371296,
+        "val_loss": 0.09147621701344194,
+        "val_precision": 0.8437,
+        "val_recall": 0.8025,
+        "val_micro_f1": 0.8226,
+        "val_macro_f1": 0.8054,
+        "val_per_recall": 0.827
+      },
+      "final_minus_best_micro_f1": -0.0102,
+      "lower_train_higher_val_loss_than_best": [
+        8,
+        9,
+        10
+      ],
+      "overfitting_signal": "Possible overfitting after the best epoch"
+    }
+  ],
+  "best_micro_f1_delta_0.5_minus_0.3": 0.0017
+}

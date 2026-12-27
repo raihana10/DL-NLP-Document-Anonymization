@@ -1,0 +1,30 @@
+{
+  "branch": "feat/bilstm-ner-pipeline",
+  "commit": "699c25bc09682e0bf6665e2be39e7267855c1a5a",
+  "gpu": "Tesla T4",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "cuda": "13.0",
+  "cudnn": 92400,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "seqeval": "1.2.2",
+    "matplotlib": "3.10.0"
+  },
+  "settings": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "max_epochs": 10,
+    "seed": 42,
+    "device": "cuda",
+    "max_grad_norm": null,
+    "patience": 3,
+    "repair_bio": false
+  },
+  "dropouts": [
+    0.3,
+    0.5
+  ],
+  "vocabulary_fingerprint": "eda4567552bea855b2ca467082f1698212a4745557252c2e499b61d5047615f2"
+}

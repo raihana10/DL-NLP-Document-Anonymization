@@ -1,0 +1,72 @@
+{
+  "repository": "https://github.com/Babelscape/wikineural.git",
+  "revision": "d2e28c770cba2b285e742529ae18ed849e336c65",
+  "url": "https://raw.githubusercontent.com/Babelscape/wikineural/d2e28c770cba2b285e742529ae18ed849e336c65/data/wikineural",
+  "files": {
+    "fr/train.conllu": {
+      "sentences": 100800,
+      "sha256": "0dbabb75d81276b8942d57951eb5772402a8e5e5fce25fe1fecb0be70aa94177"
+    },
+    "fr/val.conllu": {
+      "sentences": 12600,
+      "sha256": "0a75e421dd2e48940632d90f1a1899c814e4f7c85f5914f6dee28a20205f0b5f"
+    },
+    "fr/test.conllu": {
+      "sentences": 12678,
+      "sha256": "61fc4f72dc356f10776e2b9be193d4d2cf216ffb198ad919a25f40b2f0db8485"
+    },
+    "en/train.conllu": {
+      "sentences": 92720,
+      "sha256": "c4f02c600bf89e61992da16dabc3153f002891cd9cceb1a76a4df70674e5bdd2"
+    },
+    "en/val.conllu": {
+      "sentences": 11590,
+      "sha256": "d5c2bbcbfd7092ab46057befabe071ee8c68b5b3a0623ca319874c019b6d560d"
+    },
+    "en/test.conllu": {
+      "sentences": 11597,
+      "sha256": "088187d12574de9120f31fce908ce3c626b349b6b93f20886d5351b936ed0849"
+    }
+  },
+  "indices_sha256": "70a1ea64bf551d34cac9c809b0cf9ea941b49292120be7a64ea9c06b44f503c3",
+  "sentences": {
+    "train": {
+      "fr": 50000,
+      "en": 50000
+    },
+    "val": {
+      "fr": 12600,
+      "en": 11590
+    },
+    "test": {
+      "fr": 12678,
+      "en": 11597
+    },
+    "maroc": {
+      "fr": 35,
+      "en": 35
+    }
+  },
+  "train_overlaps": {
+    "val": 0,
+    "test": 0,
+    "maroc": 0
+  },
+  "size": 138113,
+  "fingerprint": "eda4567552bea855b2ca467082f1698212a4745557252c2e499b61d5047615f2",
+  "first_tokens": [
+    "<PAD>",
+    "<UNK>",
+    ",",
+    ".",
+    "the",
+    "de",
+    "\"",
+    "of",
+    "la",
+    "and"
+  ],
+  "min_freq": 1,
+  "vocabulary_sha256": "8c23d5c97a1c685b72f975d8d9589c7e823534d66cdda5136472e397f9a90781",
+  "vocabulary_lf_sha256": "ee63b36dd875103ccf932273789b2e6ae655c2233dfeed4d4335dbc142e431f9"
+}
