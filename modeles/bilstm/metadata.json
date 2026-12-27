@@ -1,0 +1,165 @@
+{
+  "format_version": 1,
+  "model_config": {
+    "vocab_size": 138113,
+    "embedding_dim": 100,
+    "hidden_dim": 128,
+    "num_layers": 1,
+    "dropout": 0.5,
+    "num_classes": 9,
+    "padding_idx": 0,
+    "bidirectional": true
+  },
+  "training_config": {
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "max_epochs": 10,
+    "seed": 42,
+    "device": "cuda",
+    "max_grad_norm": null,
+    "patience": 3,
+    "repair_bio": false
+  },
+  "optimizer": "Adam",
+  "vocabulary_fingerprint": "eda4567552bea855b2ca467082f1698212a4745557252c2e499b61d5047615f2",
+  "label_to_id": {
+    "O": 0,
+    "B-PER": 1,
+    "I-PER": 2,
+    "B-ORG": 3,
+    "I-ORG": 4,
+    "B-LOC": 5,
+    "I-LOC": 6,
+    "B-MISC": 7,
+    "I-MISC": 8
+  },
+  "pretrained": false,
+  "freeze": false,
+  "selection_metric": "val_micro_f1",
+  "controls": {
+    "initial_weights_sha256": "47072df0356efa26875a270efe6ce7d70fc973152c505deb565a8f02f0aeadd0",
+    "partitions_sha256": {
+      "train": "1f2d3006581526e043e163aff9749ceac53776037bb557fcf8b6ed6802c400d3",
+      "val": "2912cc21aedbf23f071346d537a8a487b06375200197bc6274e0d283891094a8"
+    },
+    "torch_version": "2.14.1+cu130",
+    "threads": 1,
+    "interop_threads": 1,
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cudnn": 92400
+  },
+  "epoch": 7,
+  "val_micro_f1": 0.8226,
+  "best_epoch": 7,
+  "validation_scores": {
+    "total": {
+      "micro": {
+        "precision": 0.8437,
+        "recall": 0.8025,
+        "f1": 0.8226
+      },
+      "macro_f1": 0.8054,
+      "par_type": {
+        "PER": {
+          "precision": 0.9111,
+          "recall": 0.827,
+          "f1-score": 0.867,
+          "support": 12943
+        },
+        "LOC": {
+          "precision": 0.8685,
+          "recall": 0.8386,
+          "f1-score": 0.8533,
+          "support": 15498
+        },
+        "ORG": {
+          "precision": 0.7928,
+          "recall": 0.758,
+          "f1-score": 0.775,
+          "support": 6235
+        },
+        "MISC": {
+          "precision": 0.7293,
+          "recall": 0.7236,
+          "f1-score": 0.7264,
+          "support": 7583
+        }
+      }
+    },
+    "en": {
+      "micro": {
+        "precision": 0.8105,
+        "recall": 0.7594,
+        "f1": 0.7841
+      },
+      "macro_f1": 0.7784,
+      "par_type": {
+        "PER": {
+          "precision": 0.8812,
+          "recall": 0.7901,
+          "f1-score": 0.8332,
+          "support": 5594
+        },
+        "LOC": {
+          "precision": 0.85,
+          "recall": 0.7907,
+          "f1-score": 0.8192,
+          "support": 5904
+        },
+        "ORG": {
+          "precision": 0.7849,
+          "recall": 0.7295,
+          "f1-score": 0.7562,
+          "support": 3512
+        },
+        "MISC": {
+          "precision": 0.7047,
+          "recall": 0.7051,
+          "f1-score": 0.7049,
+          "support": 4611
+        }
+      }
+    },
+    "fr": {
+      "micro": {
+        "precision": 0.8717,
+        "recall": 0.8398,
+        "f1": 0.8555
+      },
+      "macro_f1": 0.8312,
+      "par_type": {
+        "PER": {
+          "precision": 0.9335,
+          "recall": 0.8551,
+          "f1-score": 0.8926,
+          "support": 7349
+        },
+        "LOC": {
+          "precision": 0.8793,
+          "recall": 0.868,
+          "f1-score": 0.8736,
+          "support": 9594
+        },
+        "ORG": {
+          "precision": 0.8024,
+          "recall": 0.7947,
+          "f1-score": 0.7985,
+          "support": 2723
+        },
+        "MISC": {
+          "precision": 0.7681,
+          "recall": 0.7524,
+          "f1-score": 0.7602,
+          "support": 2972
+        }
+      }
+    }
+  },
+  "source_experiment": "20261227T163913Z-699c25bc",
+  "source_run": "random_d05",
+  "source_commit": "699c25bc09682e0bf6665e2be39e7267855c1a5a",
+  "checkpoint_sha256": "17633667968dfae7e19af6485d428fc2d6050086dce400c3f9e230823e0882c9",
+  "weights_sha256": "828b6d0d6f7626865719a7ae139a089270d2a92984523b9c52d5e45282ce075f",
+  "preprocessing": "Normalized tokens from normaliser_token in source order. Raw IOB2 output."
+}

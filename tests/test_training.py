@@ -58,7 +58,7 @@ def test_training_defaults():
     ("batch_size", 0), ("batch_size", True), ("learning_rate", -1),
     ("learning_rate", float("nan")), ("learning_rate", True), ("max_epochs", 1.5),
     ("max_epochs", 0), ("seed", False), ("seed", -1), ("seed", 2**64),
-    ("device", "cuda"), ("patience", 0), ("patience", False),
+    ("device", "tpu"), ("patience", 0), ("patience", False),
     ("max_grad_norm", float("inf")), ("max_grad_norm", 0), ("repair_bio", 1),
 ])
 def test_invalid_config(field, invalid):

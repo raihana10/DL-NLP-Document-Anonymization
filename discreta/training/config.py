@@ -1,7 +1,17 @@
-"""CPU training settings, separate from the model architecture."""
+"""Training settings, separate from the model architecture."""
 
 import math
 from dataclasses import dataclass
+
+import torch
+
+
+def validate_device(device: str) -> None:
+    """Fail explicitly rather than silently running a requested GPU job on CPU."""
+    if device not in ("cpu", "cuda"):
+        raise ValueError("device must be 'cpu' or 'cuda'")
+    if device == "cuda" and not torch.cuda.is_available():
+        raise ValueError("CUDA device requested but CUDA is unavailable")
 
 
 @dataclass(frozen=True, slots=True)
@@ -36,7 +46,6 @@ class TrainingConfig:
                 raise ValueError(f"{name} must be a finite positive number")
         if type(self.seed) is not int or not 0 <= self.seed < 2**64:
             raise ValueError("seed must be an unsigned 64-bit integer")
-        if self.device != "cpu":
-            raise ValueError("device must be 'cpu' for this training pipeline")
+        validate_device(self.device)
         if not isinstance(self.repair_bio, bool):
             raise TypeError("repair_bio must be a boolean")

@@ -1,0 +1,104 @@
+{
+  "total": {
+    "micro": {
+      "precision": 0.4362,
+      "recall": 0.3981,
+      "f1": 0.4162
+    },
+    "macro_f1": 0.3126,
+    "par_type": {
+      "PER": {
+        "precision": 0.4211,
+        "recall": 0.2222,
+        "f1-score": 0.2909,
+        "support": 36
+      },
+      "LOC": {
+        "precision": 0.5111,
+        "recall": 0.6765,
+        "f1-score": 0.5823,
+        "support": 34
+      },
+      "ORG": {
+        "precision": 0.4762,
+        "recall": 0.3125,
+        "f1-score": 0.3774,
+        "support": 32
+      },
+      "MISC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1
+      }
+    }
+  },
+  "en": {
+    "micro": {
+      "precision": 0.4444,
+      "recall": 0.3846,
+      "f1": 0.4124
+    },
+    "macro_f1": 0.3123,
+    "par_type": {
+      "PER": {
+        "precision": 0.4,
+        "recall": 0.2222,
+        "f1-score": 0.2857,
+        "support": 18
+      },
+      "LOC": {
+        "precision": 0.5238,
+        "recall": 0.6471,
+        "f1-score": 0.5789,
+        "support": 17
+      },
+      "ORG": {
+        "precision": 0.5,
+        "recall": 0.3125,
+        "f1-score": 0.3846,
+        "support": 16
+      },
+      "MISC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 1
+      }
+    }
+  },
+  "fr": {
+    "micro": {
+      "precision": 0.4286,
+      "recall": 0.4118,
+      "f1": 0.42
+    },
+    "macro_f1": 0.313,
+    "par_type": {
+      "PER": {
+        "precision": 0.4444,
+        "recall": 0.2222,
+        "f1-score": 0.2963,
+        "support": 18
+      },
+      "LOC": {
+        "precision": 0.5,
+        "recall": 0.7059,
+        "f1-score": 0.5854,
+        "support": 17
+      },
+      "ORG": {
+        "precision": 0.4545,
+        "recall": 0.3125,
+        "f1-score": 0.3704,
+        "support": 16
+      },
+      "MISC": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 0
+      }
+    }
+  }
+}

@@ -1,4 +1,4 @@
-"""Token-weighted CPU epochs and unpadded validation predictions."""
+"""Token-weighted CPU or CUDA epochs and unpadded validation predictions."""
 
 from dataclasses import dataclass
 
@@ -27,11 +27,13 @@ def _check_loader(model: BiLSTMNER, loader: DataLoader, split: str) -> None:
 
 
 def _forward_loss(model, batch, criterion):
-    logits = model(batch["input_ids"], batch["lengths"])
-    labels = batch["label_ids"]
-    count = int((labels != LABEL_PAD_ID).sum())
+    device = model.embedding.weight.device
+    # Count on the host. Packed lengths and the decoding mask stay on CPU.
+    count = int((batch["label_ids"] != LABEL_PAD_ID).sum())
     if count == 0:
         raise ValueError("Batch contains no valid labels")
+    logits = model(batch["input_ids"].to(device), batch["lengths"])
+    labels = batch["label_ids"].to(device)
     # CrossEntropyLoss expects the class dimension second. Sum before weighting
     # so short sentences and a small final batch contribute their true counts.
     loss = criterion(logits.transpose(1, 2), labels)
@@ -82,7 +84,7 @@ def validate(model: BiLSTMNER, loader: DataLoader) -> ValidationResult:
         logits, loss, count = _forward_loss(model, batch, criterion)
         total_loss += loss.item()
         tokens += count
-        for i, row in enumerate(logits.argmax(dim=-1)):
+        for i, row in enumerate(logits.argmax(dim=-1).cpu()):
             pred = decode_labels(row[batch["mask"][i]].tolist())
             tags = batch["tags"][i]
             if len(pred) != len(tags):
