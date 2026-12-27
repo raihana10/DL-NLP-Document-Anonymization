@@ -1,5 +1,6 @@
 """Reproducible model initialization, validation-only selection and restoration."""
 
+import hashlib
 import json
 import math
 import time
@@ -57,6 +58,27 @@ def load_best_checkpoint(path: str | Path, vocabulary: Vocabulary) -> BiLSTMNER:
     return model.eval()
 
 
+def _run_controls(model, train_dataset, val_dataset):
+    """Record the starting weights and ordered examples without consuming the samplers."""
+    weights = hashlib.sha256()
+    for parameter in model.parameters():
+        weights.update(parameter.detach().cpu().contiguous().numpy())
+    partitions = {}
+    for dataset in (train_dataset, val_dataset):
+        digest = hashlib.sha256()
+        for row in dataset:
+            fields = [row[k] for k in ("id", "lang", "tokens", "tags")]
+            digest.update(json.dumps(fields, ensure_ascii=False).encode("utf-8"))
+        partitions[dataset.split] = digest.hexdigest()
+    return {
+        "initial_weights_sha256": weights.hexdigest(),
+        "partitions_sha256": partitions,
+        "torch_version": str(torch.__version__),
+        "threads": torch.get_num_threads(),
+        "interop_threads": torch.get_num_interop_threads(),
+    }
+
+
 def fit(
     model_config: BiLSTMConfig,
     vocabulary: Vocabulary,
@@ -102,6 +124,7 @@ def fit(
         "pretrained": pretrained_weights is not None,
         "freeze": freeze,
         "selection_metric": "val_micro_f1",
+        "controls": _run_controls(model, train_dataset, val_dataset),
     }
     history = []
     best_f1, best_epoch = -math.inf, 0
@@ -114,7 +137,8 @@ def fit(
         )
         total = scores["total"]
         micro = total["micro"]
-        f1 = micro["f1"]
+        # seqeval can return a NumPy scalar, which weights_only cannot reload.
+        f1 = float(micro["f1"])
         if not math.isfinite(f1) or not 0 <= f1 <= 1:
             raise ValueError("Invalid validation micro F1")
         history.append({

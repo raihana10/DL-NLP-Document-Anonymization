@@ -10,6 +10,8 @@ pretrained_weights, pretrained_vocabulary_fingerprint and freeze arguments.
 import argparse
 from pathlib import Path
 
+import torch
+
 from discreta.data.dataset import NERDataset
 from discreta.data.partitions import load_partition_records
 from discreta.models import BiLSTMConfig
@@ -29,6 +31,8 @@ def main(argv=None):
     parser.add_argument("--learning-rate", type=float, default=defaults.learning_rate)
     parser.add_argument("--epochs", type=int, default=defaults.max_epochs)
     parser.add_argument("--seed", type=int, default=defaults.seed)
+    parser.add_argument("--threads", type=int,
+                        help="CPU intra-op threads for this process, with one inter-op thread")
     parser.add_argument("--max-grad-norm", type=float, help="Enable gradient norm clipping")
     parser.add_argument("--patience", type=int, default=defaults.patience,
                         help="Epochs without improvement before stopping, 0 disables")
@@ -37,6 +41,11 @@ def main(argv=None):
     args = parser.parse_args(argv)
     if args.output_dir.exists():
         parser.error("Output directory already exists. Choose a new experiment directory.")
+    if args.threads is not None:
+        if args.threads < 1:
+            parser.error("--threads must be positive")
+        torch.set_num_interop_threads(1)
+        torch.set_num_threads(args.threads)
     try:
         settings = TrainingConfig(
             batch_size=args.batch_size, learning_rate=args.learning_rate, max_epochs=args.epochs,
