@@ -1,0 +1,11 @@
+# Lancement local en une commande : docker compose up
+# Puis ouvrir http://localhost:8000
+services:
+  discreta:
+    build: .
+    image: discreta:latest
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+    restart: unless-stopped

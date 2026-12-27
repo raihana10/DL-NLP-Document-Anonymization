@@ -1,0 +1,95 @@
+{
+  "en": {
+    "categories": {
+      "correct": 42,
+      "oubli": 0,
+      "fausse détection": 1,
+      "erreur de type": 7,
+      "délimitation": 1,
+      "type + limites": 2
+    },
+    "par_type": {
+      "PER": {
+        "correct": 17,
+        "erreur de type": 1
+      },
+      "LOC": {
+        "correct": 16,
+        "type + limites": 1
+      },
+      "ORG": {
+        "erreur de type": 6,
+        "correct": 8,
+        "délimitation": 1,
+        "type + limites": 1
+      },
+      "MISC": {
+        "correct": 1
+      }
+    },
+    "confusion": [
+      [
+        "ORG",
+        "PER",
+        3
+      ],
+      [
+        "ORG",
+        "LOC",
+        3
+      ],
+      [
+        "PER",
+        "LOC",
+        1
+      ]
+    ],
+    "sans_entite": {
+      "phrases": 14,
+      "avec fausse détection": 1
+    }
+  },
+  "fr": {
+    "categories": {
+      "correct": 38,
+      "oubli": 0,
+      "fausse détection": 1,
+      "erreur de type": 8,
+      "délimitation": 3,
+      "type + limites": 2
+    },
+    "par_type": {
+      "PER": {
+        "correct": 18
+      },
+      "LOC": {
+        "correct": 15,
+        "type + limites": 1,
+        "délimitation": 1
+      },
+      "ORG": {
+        "erreur de type": 8,
+        "correct": 5,
+        "délimitation": 2,
+        "type + limites": 1
+      },
+      "MISC": {}
+    },
+    "confusion": [
+      [
+        "ORG",
+        "PER",
+        7
+      ],
+      [
+        "ORG",
+        "LOC",
+        1
+      ]
+    ],
+    "sans_entite": {
+      "phrases": 14,
+      "avec fausse détection": 1
+    }
+  }
+}

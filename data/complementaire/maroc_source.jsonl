@@ -1,0 +1,70 @@
+{"id": "fr01", "langue": "fr", "texte": "Salma Idrissi travaille chez Atlas Conseil à Tétouan.", "entites": [["Salma Idrissi", "PER"], ["Atlas Conseil", "ORG"], ["Tétouan", "LOC"]], "pii": []}
+{"id": "fr02", "langue": "fr", "texte": "Youssef Benjelloun a rejoint la Banque Populaire à Fès en mars 2025.", "entites": [["Youssef Benjelloun", "PER"], ["Banque Populaire", "ORG"], ["Fès", "LOC"]], "pii": []}
+{"id": "fr03", "langue": "fr", "texte": "Le rapport a été validé par Fatima Zahra El Amrani, directrice de Rif Logistique.", "entites": [["Fatima Zahra El Amrani", "PER"], ["Rif Logistique", "ORG"]], "pii": []}
+{"id": "fr04", "langue": "fr", "texte": "Nous avons rencontré M. Karim Ouazzani à Casablanca pour signer le contrat.", "entites": [["Karim Ouazzani", "PER"], ["Casablanca", "LOC"]], "pii": []}
+{"id": "fr05", "langue": "fr", "texte": "Hamza Tazi, étudiant à l'ENSA de Tétouan, a présenté son projet à Rabat.", "entites": [["Hamza Tazi", "PER"], ["ENSA", "ORG"], ["Tétouan", "LOC"], ["Rabat", "LOC"]], "pii": []}
+{"id": "fr06", "langue": "fr", "texte": "La réunion avec l'équipe de Maroc Telecom aura lieu jeudi à Tanger.", "entites": [["Maroc Telecom", "ORG"], ["Tanger", "LOC"]], "pii": []}
+{"id": "fr07", "langue": "fr", "texte": "Imane Chraibi et son frère Mehdi habitent à Agadir depuis 2019.", "entites": [["Imane Chraibi", "PER"], ["Mehdi", "PER"], ["Agadir", "LOC"]], "pii": []}
+{"id": "fr08", "langue": "fr", "texte": "Le dossier de Nadia Berrada a été transmis à l'Office national des aéroports.", "entites": [["Nadia Berrada", "PER"], ["Office national des aéroports", "ORG"]], "pii": []}
+{"id": "fr09", "langue": "fr", "texte": "Après ses études à Marrakech, Omar El Fassi a créé la société Argan Bio.", "entites": [["Marrakech", "LOC"], ["Omar El Fassi", "PER"], ["Argan Bio", "ORG"]], "pii": []}
+{"id": "fr10", "langue": "fr", "texte": "Merci de contacter Khadija Alaoui au 06 12 34 56 78 ou par courriel à khadija.alaoui@exemple.ma.", "entites": [["Khadija Alaoui", "PER"]], "pii": [["06 12 34 56 78", "TELEPHONE"], ["khadija.alaoui@exemple.ma", "EMAIL"]]}
+{"id": "fr11", "langue": "fr", "texte": "L'association Espoir Chefchaouen organise une collecte samedi prochain.", "entites": [["Espoir Chefchaouen", "ORG"]], "pii": []}
+{"id": "fr12", "langue": "fr", "texte": "Le stage de Rachid Amrani se déroulera au siège de Sahara Énergie à Laâyoune.", "entites": [["Rachid Amrani", "PER"], ["Sahara Énergie", "ORG"], ["Laâyoune", "LOC"]], "pii": []}
+{"id": "fr13", "langue": "fr", "texte": "Selon Leila Bennani, le projet sera livré à l'Université Abdelmalek Essaâdi avant juin.", "entites": [["Leila Bennani", "PER"], ["Université Abdelmalek Essaâdi", "ORG"]], "pii": []}
+{"id": "fr14", "langue": "fr", "texte": "Anas Lahlou a quitté Meknès pour s'installer à Oujda avec sa famille.", "entites": [["Anas Lahlou", "PER"], ["Meknès", "LOC"], ["Oujda", "LOC"]], "pii": []}
+{"id": "fr15", "langue": "fr", "texte": "La facture de Dar Salam Immobilier doit être réglée avant le 15 janvier.", "entites": [["Dar Salam Immobilier", "ORG"]], "pii": []}
+{"id": "fr16", "langue": "fr", "texte": "Sanae Belkadi représentera la Fondation Nour lors du salon de Kénitra.", "entites": [["Sanae Belkadi", "PER"], ["Fondation Nour", "ORG"], ["Kénitra", "LOC"]], "pii": []}
+{"id": "fr17", "langue": "fr", "texte": "Le médecin de Mohamed Kettani exerce à la Clinique Al Amal d'El Jadida.", "entites": [["Mohamed Kettani", "PER"], ["Clinique Al Amal", "ORG"], ["El Jadida", "LOC"]], "pii": []}
+{"id": "fr18", "langue": "fr", "texte": "Ayoub Sbai est né à Nador et travaille pour Nador Textiles.", "entites": [["Ayoub Sbai", "PER"], ["Nador", "LOC"], ["Nador Textiles", "ORG"]], "pii": []}
+{"id": "fr19", "langue": "fr", "texte": "Le colis de Meryem Ziani a été livré à Essaouira par Atlas Express.", "entites": [["Meryem Ziani", "PER"], ["Essaouira", "LOC"], ["Atlas Express", "ORG"]], "pii": []}
+{"id": "fr20", "langue": "fr", "texte": "Le contrat de Zakaria Mansouri avec Détroit Services prend fin en décembre.", "entites": [["Zakaria Mansouri", "PER"], ["Détroit Services", "ORG"]], "pii": []}
+{"id": "fr21", "langue": "fr", "texte": "Des ingénieurs marocains de Casablanca ont présenté leurs travaux à Paris.", "entites": [["Casablanca", "LOC"], ["Paris", "LOC"]], "pii": []}
+{"id": "fr22", "langue": "fr", "texte": "Pour toute question, écrivez à support@atlas-conseil.ma ou appelez le +212 5 39 12 34 56.", "entites": [], "pii": [["support@atlas-conseil.ma", "EMAIL"], ["+212 5 39 12 34 56", "TELEPHONE"]]}
+{"id": "fr23", "langue": "fr", "texte": "Le rapport doit être envoyé avant la fin de la semaine.", "entites": [], "pii": []}
+{"id": "fr24", "langue": "fr", "texte": "Merci de relire le document et de corriger les fautes.", "entites": [], "pii": []}
+{"id": "fr25", "langue": "fr", "texte": "La réunion de demain est reportée à quatorze heures.", "entites": [], "pii": []}
+{"id": "fr26", "langue": "fr", "texte": "Nous avons bien reçu votre candidature et nous vous répondrons rapidement.", "entites": [], "pii": []}
+{"id": "fr27", "langue": "fr", "texte": "Le budget du projet a augmenté de dix pour cent cette année.", "entites": [], "pii": []}
+{"id": "fr28", "langue": "fr", "texte": "Pouvez-vous m'envoyer la version finale du contrat ?", "entites": [], "pii": []}
+{"id": "fr29", "langue": "fr", "texte": "Les résultats seront présentés lors de la prochaine réunion d'équipe.", "entites": [], "pii": []}
+{"id": "fr30", "langue": "fr", "texte": "Mon mot de passe provisoire est Xk9#pL2q, pensez à le changer.", "entites": [], "pii": [["Xk9#pL2q", "MOT_DE_PASSE"]]}
+{"id": "fr31", "langue": "fr", "texte": "Vous pouvez me joindre au 0661234567 après dix-huit heures.", "entites": [], "pii": [["0661234567", "TELEPHONE"]]}
+{"id": "fr32", "langue": "fr", "texte": "Le paiement a été effectué par virement bancaire hier matin.", "entites": [], "pii": []}
+{"id": "fr33", "langue": "fr", "texte": "Il faut installer la nouvelle version du logiciel sur tous les postes.", "entites": [], "pii": []}
+{"id": "fr34", "langue": "fr", "texte": "La salle de formation est disponible tous les mardis.", "entites": [], "pii": []}
+{"id": "fr35", "langue": "fr", "texte": "Mon numéro de carte nationale est AB123456.", "entites": [], "pii": [["AB123456", "CIN"]]}
+{"id": "en01", "langue": "en", "texte": "Salma Idrissi works for Atlas Consulting in Tetouan.", "entites": [["Salma Idrissi", "PER"], ["Atlas Consulting", "ORG"], ["Tetouan", "LOC"]], "pii": []}
+{"id": "en02", "langue": "en", "texte": "Youssef Benjelloun joined Banque Populaire in Fez last March.", "entites": [["Youssef Benjelloun", "PER"], ["Banque Populaire", "ORG"], ["Fez", "LOC"]], "pii": []}
+{"id": "en03", "langue": "en", "texte": "The report was approved by Fatima Zahra El Amrani, head of Rif Logistics.", "entites": [["Fatima Zahra El Amrani", "PER"], ["Rif Logistics", "ORG"]], "pii": []}
+{"id": "en04", "langue": "en", "texte": "We met Mr. Karim Ouazzani in Casablanca to sign the contract.", "entites": [["Karim Ouazzani", "PER"], ["Casablanca", "LOC"]], "pii": []}
+{"id": "en05", "langue": "en", "texte": "Hamza Tazi, a student at ENSA in Tetouan, presented his project in Rabat.", "entites": [["Hamza Tazi", "PER"], ["ENSA", "ORG"], ["Tetouan", "LOC"], ["Rabat", "LOC"]], "pii": []}
+{"id": "en06", "langue": "en", "texte": "The meeting with the Maroc Telecom team will take place on Thursday in Tangier.", "entites": [["Maroc Telecom", "ORG"], ["Tangier", "LOC"]], "pii": []}
+{"id": "en07", "langue": "en", "texte": "Imane Chraibi and her brother Mehdi have lived in Agadir since 2019.", "entites": [["Imane Chraibi", "PER"], ["Mehdi", "PER"], ["Agadir", "LOC"]], "pii": []}
+{"id": "en08", "langue": "en", "texte": "Nadia Berrada's file was sent to the National Airports Office.", "entites": [["Nadia Berrada", "PER"], ["National Airports Office", "ORG"]], "pii": []}
+{"id": "en09", "langue": "en", "texte": "After studying in Marrakesh, Omar El Fassi founded the company Argan Bio.", "entites": [["Marrakesh", "LOC"], ["Omar El Fassi", "PER"], ["Argan Bio", "ORG"]], "pii": []}
+{"id": "en10", "langue": "en", "texte": "Please contact Khadija Alaoui at +212 6 12 34 56 78 or khadija.alaoui@example.ma.", "entites": [["Khadija Alaoui", "PER"]], "pii": [["+212 6 12 34 56 78", "TELEPHONE"], ["khadija.alaoui@example.ma", "EMAIL"]]}
+{"id": "en11", "langue": "en", "texte": "The Espoir Chefchaouen association is organising a collection next Saturday.", "entites": [["Espoir Chefchaouen", "ORG"]], "pii": []}
+{"id": "en12", "langue": "en", "texte": "Rachid Amrani will do his internship at the Sahara Energy headquarters in Laayoune.", "entites": [["Rachid Amrani", "PER"], ["Sahara Energy", "ORG"], ["Laayoune", "LOC"]], "pii": []}
+{"id": "en13", "langue": "en", "texte": "According to Leila Bennani, the project will be delivered to Abdelmalek Essaadi University before June.", "entites": [["Leila Bennani", "PER"], ["Abdelmalek Essaadi University", "ORG"]], "pii": []}
+{"id": "en14", "langue": "en", "texte": "Anas Lahlou left Meknes to settle in Oujda with his family.", "entites": [["Anas Lahlou", "PER"], ["Meknes", "LOC"], ["Oujda", "LOC"]], "pii": []}
+{"id": "en15", "langue": "en", "texte": "The invoice from Dar Salam Real Estate must be paid before January 15.", "entites": [["Dar Salam Real Estate", "ORG"]], "pii": []}
+{"id": "en16", "langue": "en", "texte": "Sanae Belkadi will represent the Nour Foundation at the Kenitra fair.", "entites": [["Sanae Belkadi", "PER"], ["Nour Foundation", "ORG"], ["Kenitra", "LOC"]], "pii": []}
+{"id": "en17", "langue": "en", "texte": "Dr. Mohamed Kettani works at the Al Amal Clinic in El Jadida.", "entites": [["Mohamed Kettani", "PER"], ["Al Amal Clinic", "ORG"], ["El Jadida", "LOC"]], "pii": []}
+{"id": "en18", "langue": "en", "texte": "Ayoub Sbai was born in Nador and works for Nador Textiles.", "entites": [["Ayoub Sbai", "PER"], ["Nador", "LOC"], ["Nador Textiles", "ORG"]], "pii": []}
+{"id": "en19", "langue": "en", "texte": "Meryem Ziani's parcel was delivered to Essaouira by Atlas Express.", "entites": [["Meryem Ziani", "PER"], ["Essaouira", "LOC"], ["Atlas Express", "ORG"]], "pii": []}
+{"id": "en20", "langue": "en", "texte": "Zakaria Mansouri's contract with Strait Services ends in December.", "entites": [["Zakaria Mansouri", "PER"], ["Strait Services", "ORG"]], "pii": []}
+{"id": "en21", "langue": "en", "texte": "Moroccan engineers from Casablanca presented their work in Paris.", "entites": [["Moroccan", "MISC"], ["Casablanca", "LOC"], ["Paris", "LOC"]], "pii": []}
+{"id": "en22", "langue": "en", "texte": "For any question, write to support@atlas-consulting.ma or call +212 5 39 12 34 56.", "entites": [], "pii": [["support@atlas-consulting.ma", "EMAIL"], ["+212 5 39 12 34 56", "TELEPHONE"]]}
+{"id": "en23", "langue": "en", "texte": "The report must be sent before the end of the week.", "entites": [], "pii": []}
+{"id": "en24", "langue": "en", "texte": "Please proofread the document and fix the typos.", "entites": [], "pii": []}
+{"id": "en25", "langue": "en", "texte": "The meeting planned for tomorrow has been moved to the afternoon.", "entites": [], "pii": []}
+{"id": "en26", "langue": "en", "texte": "We have received your application and will reply shortly.", "entites": [], "pii": []}
+{"id": "en27", "langue": "en", "texte": "The project budget increased by ten percent this year.", "entites": [], "pii": []}
+{"id": "en28", "langue": "en", "texte": "Could you send me the final version of the contract?", "entites": [], "pii": []}
+{"id": "en29", "langue": "en", "texte": "The results will be presented at the next team meeting.", "entites": [], "pii": []}
+{"id": "en30", "langue": "en", "texte": "My temporary password is Xk9#pL2q, remember to change it.", "entites": [], "pii": [["Xk9#pL2q", "MOT_DE_PASSE"]]}
+{"id": "en31", "langue": "en", "texte": "You can reach me at 0661234567 after six in the evening.", "entites": [], "pii": [["0661234567", "TELEPHONE"]]}
+{"id": "en32", "langue": "en", "texte": "The payment was made by bank transfer yesterday morning.", "entites": [], "pii": []}
+{"id": "en33", "langue": "en", "texte": "The new version of the software must be installed on every computer.", "entites": [], "pii": []}
+{"id": "en34", "langue": "en", "texte": "The training room is available every Tuesday.", "entites": [], "pii": []}
+{"id": "en35", "langue": "en", "texte": "My national ID card number is AB123456.", "entites": [], "pii": [["AB123456", "CIN"]]}

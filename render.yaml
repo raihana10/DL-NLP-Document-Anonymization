@@ -1,0 +1,11 @@
+# Déploiement public sur Render (service web, plan gratuit), construit depuis le Dockerfile.
+# Render fournit lui-même la variable PORT ; le Dockerfile la lit.
+services:
+  - type: web
+    name: discreta
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeploy: true
+    branch: main

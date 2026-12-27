@@ -1,0 +1,208 @@
+{
+  "en": {
+    "categories": {
+      "correct": 16155,
+      "oubli": 728,
+      "fausse détection": 432,
+      "erreur de type": 2033,
+      "délimitation": 450,
+      "type + limites": 255
+    },
+    "par_type": {
+      "PER": {
+        "correct": 4927,
+        "délimitation": 69,
+        "erreur de type": 454,
+        "oubli": 107,
+        "type + limites": 37
+      },
+      "LOC": {
+        "correct": 5123,
+        "erreur de type": 484,
+        "délimitation": 104,
+        "oubli": 144,
+        "type + limites": 49
+      },
+      "ORG": {
+        "correct": 2630,
+        "délimitation": 116,
+        "erreur de type": 547,
+        "oubli": 168,
+        "type + limites": 51
+      },
+      "MISC": {
+        "correct": 3475,
+        "type + limites": 118,
+        "erreur de type": 548,
+        "oubli": 309,
+        "délimitation": 161
+      }
+    },
+    "confusion": [
+      [
+        "MISC",
+        "LOC",
+        284
+      ],
+      [
+        "PER",
+        "LOC",
+        269
+      ],
+      [
+        "ORG",
+        "LOC",
+        257
+      ],
+      [
+        "LOC",
+        "MISC",
+        204
+      ],
+      [
+        "LOC",
+        "PER",
+        166
+      ],
+      [
+        "ORG",
+        "MISC",
+        159
+      ],
+      [
+        "MISC",
+        "ORG",
+        132
+      ],
+      [
+        "MISC",
+        "PER",
+        132
+      ],
+      [
+        "ORG",
+        "PER",
+        131
+      ],
+      [
+        "PER",
+        "MISC",
+        131
+      ],
+      [
+        "LOC",
+        "ORG",
+        114
+      ],
+      [
+        "PER",
+        "ORG",
+        54
+      ]
+    ],
+    "sans_entite": {}
+  },
+  "fr": {
+    "categories": {
+      "correct": 20377,
+      "oubli": 377,
+      "fausse détection": 453,
+      "erreur de type": 1097,
+      "délimitation": 513,
+      "type + limites": 274
+    },
+    "par_type": {
+      "PER": {
+        "correct": 6854,
+        "oubli": 84,
+        "délimitation": 57,
+        "erreur de type": 305,
+        "type + limites": 49
+      },
+      "LOC": {
+        "correct": 8898,
+        "erreur de type": 242,
+        "oubli": 92,
+        "type + limites": 109,
+        "délimitation": 253
+      },
+      "ORG": {
+        "correct": 2274,
+        "erreur de type": 261,
+        "oubli": 54,
+        "délimitation": 86,
+        "type + limites": 48
+      },
+      "MISC": {
+        "oubli": 147,
+        "correct": 2351,
+        "erreur de type": 289,
+        "délimitation": 117,
+        "type + limites": 68
+      }
+    },
+    "confusion": [
+      [
+        "PER",
+        "LOC",
+        232
+      ],
+      [
+        "MISC",
+        "LOC",
+        177
+      ],
+      [
+        "ORG",
+        "LOC",
+        142
+      ],
+      [
+        "LOC",
+        "PER",
+        125
+      ],
+      [
+        "LOC",
+        "MISC",
+        65
+      ],
+      [
+        "ORG",
+        "PER",
+        64
+      ],
+      [
+        "MISC",
+        "PER",
+        58
+      ],
+      [
+        "ORG",
+        "MISC",
+        55
+      ],
+      [
+        "MISC",
+        "ORG",
+        54
+      ],
+      [
+        "LOC",
+        "ORG",
+        52
+      ],
+      [
+        "PER",
+        "MISC",
+        42
+      ],
+      [
+        "PER",
+        "ORG",
+        31
+      ]
+    ],
+    "sans_entite": {}
+  }
+}
