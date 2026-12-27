@@ -1,0 +1,11 @@
+{
+  "environment.json": "b78a2fca3e583e2caecb641333017aee6b617b0a4acd13b0e6151a3a02b2b258",
+  "benchmark.json": "9ae81237d32a276e77d695f88ca41961684f46e49260198f775845e8ca360393",
+  "vocabulary.metadata.json": "563bbef7d6850008dd37b532f55c8510b24b435fbbe4995d689c6d15ab0aaedb",
+  "comparison/summary.json": "7f99bad0c1b521bdc925d6743c4c437fe415728e87f4e5fe8e9fd1cd3b33448f",
+  "comparison/learning_curves.png": "e89a6df96590d350157df3aaa58c6edab904627b11cf26ba4811fa02879058e8",
+  "random_d03/best.pt": "3a1e02cc8e04218121bcf29ede1da2978b00f8782ddca29f2b453c9bb7edbc70",
+  "random_d03/history.json": "e8303b5f412338d53cccf1cac17f8b0d2e0c2f80d8038c60a6b628f8658dbb6b",
+  "random_d05/best.pt": "17633667968dfae7e19af6485d428fc2d6050086dce400c3f9e230823e0882c9",
+  "random_d05/history.json": "1ec38d03cdb4c44ba4d5f1ae3312fb5c44671b99a8575aa1cfb32c3d70ed4126"
+}

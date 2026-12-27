@@ -1,0 +1,9 @@
+{
+  "train_seconds_per_batch": 0.021774088300003314,
+  "validation_seconds_per_batch": 0.033301655950003804,
+  "train_sentences_per_second": 1469.6367333090648,
+  "validation_sentences_per_second": 960.9131764511051,
+  "peak_allocated_gpu_GiB": 0.3628077507019043,
+  "estimated_minutes_per_epoch": 1.5536679639285538,
+  "estimated_hours_for_both_at_max_epochs": 0.5178893213095179
+}
