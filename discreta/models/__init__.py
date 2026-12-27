@@ -1,4 +1,4 @@
-"""Bilingual NER model configuration and future inference contract.
+"""Bilingual NER model and future inference contract.
 
 The selected deployment bundle under modeles/bilstm/ will contain weights.pt
 (state dict, including embeddings), vocabulary.json (Vocabulary.save),
@@ -12,6 +12,9 @@ per token in order, including unknowns, and [] for empty input. The tokenizer
 retains the original text and offsets for extraire_entites_bio.
 """
 
+from .bilstm import BiLSTMNER
 from .config import BiLSTMConfig
+from .embeddings import build_embedding
+from .encoder import BiLSTMEncoder
 
-__all__ = ["BiLSTMConfig"]
+__all__ = ["BiLSTMConfig", "BiLSTMEncoder", "BiLSTMNER", "build_embedding"]
