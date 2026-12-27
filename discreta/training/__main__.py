@@ -31,6 +31,7 @@ def main(argv=None):
     parser.add_argument("--learning-rate", type=float, default=defaults.learning_rate)
     parser.add_argument("--epochs", type=int, default=defaults.max_epochs)
     parser.add_argument("--seed", type=int, default=defaults.seed)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default=defaults.device)
     parser.add_argument("--threads", type=int,
                         help="CPU intra-op threads for this process, with one inter-op thread")
     parser.add_argument("--max-grad-norm", type=float, help="Enable gradient norm clipping")
@@ -49,7 +50,7 @@ def main(argv=None):
     try:
         settings = TrainingConfig(
             batch_size=args.batch_size, learning_rate=args.learning_rate, max_epochs=args.epochs,
-            seed=args.seed, patience=args.patience or None,
+            seed=args.seed, device=args.device, patience=args.patience or None,
             max_grad_norm=args.max_grad_norm, repair_bio=args.repair_bio,
         )
         require_evaluator()

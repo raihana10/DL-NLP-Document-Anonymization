@@ -16,7 +16,7 @@ from discreta.data.dataset import NERDataset
 from discreta.data.labels import LABEL_TO_ID
 from discreta.data.vocabulary import Vocabulary
 from discreta.models import BiLSTMConfig, BiLSTMNER
-from .config import TrainingConfig
+from .config import TrainingConfig, validate_device
 from .epochs import train_epoch, validate
 
 
@@ -49,13 +49,16 @@ def _read_checkpoint(path, vocabulary):
     return state
 
 
-def load_best_checkpoint(path: str | Path, vocabulary: Vocabulary) -> BiLSTMNER:
-    """Restore the selected model in evaluation mode without external vectors."""
+def load_best_checkpoint(
+    path: str | Path, vocabulary: Vocabulary, *, device: str = "cpu",
+) -> BiLSTMNER:
+    """Load weights via CPU, independent of the original training device."""
+    validate_device(device)
     state = _read_checkpoint(path, vocabulary)
     model = BiLSTMNER(BiLSTMConfig(**state["model_config"]), vocabulary)
     model.load_state_dict(state["model_state"])
     model.embedding.weight.requires_grad_(not state["freeze"])
-    return model.eval()
+    return model.to(device).eval()
 
 
 def _run_controls(model, train_dataset, val_dataset):
@@ -70,13 +73,17 @@ def _run_controls(model, train_dataset, val_dataset):
             fields = [row[k] for k in ("id", "lang", "tokens", "tags")]
             digest.update(json.dumps(fields, ensure_ascii=False).encode("utf-8"))
         partitions[dataset.split] = digest.hexdigest()
-    return {
+    controls = {
         "initial_weights_sha256": weights.hexdigest(),
         "partitions_sha256": partitions,
         "torch_version": str(torch.__version__),
         "threads": torch.get_num_threads(),
         "interop_threads": torch.get_num_interop_threads(),
     }
+    if model.embedding.weight.is_cuda:
+        controls.update(gpu=torch.cuda.get_device_name(model.embedding.weight.device),
+                        cuda=torch.version.cuda, cudnn=torch.backends.cudnn.version())
+    return controls
 
 
 def fit(
@@ -157,16 +164,19 @@ def fit(
             best_f1, best_epoch = f1, epoch
             state = {
                 **metadata, "epoch": epoch, "val_micro_f1": f1,
-                "model_state": model.state_dict(),
+                "model_state": {k: v.cpu() for k, v in model.state_dict().items()},
             }
             # An interrupted write must leave the previous best checkpoint intact.
             temporary = directory / "best.pt.tmp"
             torch.save(state, temporary)
             temporary.replace(checkpoint)
+            del state
         summary = {**metadata, "best_epoch": best_epoch, "history": history}
-        (directory / "history.json").write_text(
+        pending = directory / "history.json.tmp"
+        pending.write_text(
             json.dumps(summary, indent=2, allow_nan=False) + "\n", encoding="utf-8"
         )
+        pending.replace(directory / "history.json")
         if config.patience is not None and epoch - best_epoch >= config.patience:
             break
 
