@@ -90,8 +90,10 @@ limites et son type sont exacts. L'accuracy par token n'est pas utilisée : 87,7
 | CRF (baseline, c1 = 0,1, c2 = 0,1) | validation | 0,870 | 0,865 | 0,867 | 0,850 | 0,910 |
 | CRF (baseline) | **test** | 0,871 | 0,866 | **0,869** | 0,855 | 0,912 |
 | CRF (baseline) | jeu marocain | 0,784 | 0,777 | 0,780 | 0,692 | 0,972 |
-| BiLSTM, dropout 0,3 | validation | | | | | |
-| BiLSTM, dropout 0,5 | validation | | | | | |
+| BiLSTM, dropout 0,3 | validation | 0,844 | 0,799 | 0,821 | 0,805 | 0,810 |
+| BiLSTM, dropout 0,5 | validation | 0,844 | 0,803 | 0,823 | 0,805 | 0,827 |
+| BiLSTM, dropout 0,5 | **test** | 0,853 | 0,814 | **0,833** | 0,817 | 0,832 |
+| BiLSTM, dropout 0,5 | jeu marocain | 0,436 | 0,398 | 0,416 | 0,313 | 0,222 |
 | BiLSTM + fastText | validation | | | | | |
 
 Reproduire la baseline CRF :
