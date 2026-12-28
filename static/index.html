@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discreta — Détection et masquage des informations personnelles</title>
+  <link rel="icon" href="/static/discreta-icone.svg" type="image/svg+xml" />
+  <style>
+    :root {
+      --green: #173F35;
+      --green-hover: #102D26;
+      --gold: #E0A100;
+      --gold-light: #FDF6E3;
+      --bg: #F7F8F6;
+      --white: #FFFFFF;
+      --text: #1C1F1E;
+      --muted: #5A605D;
+      --border: #E3E6E2;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(23, 63, 53, 0.05), 0 6px 18px rgba(23, 63, 53, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* En-tête compact blanc */
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.7rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+    .brand img {
+      height: 34px;
+      width: auto;
+      display: block;
+    }
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.75rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .privacy-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Conteneur principal */
+    main {
+      max-width: 1280px;
+      width: 100%;
+      margin: 1.25rem auto 2rem;
+      padding: 0 1.25rem;
+      display: grid;
+      gap: 1.25rem;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.25rem;
+    }
+
+    /* Zone de saisie */
+    .input-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+    .input-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .input-subtitle {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      background: var(--bg);
+      transition: border-color 0.15s, background-color 0.15s;
+      padding: 0.5rem;
+    }
+    .dropzone.dragover {
+      border-color: var(--gold);
+      background: var(--gold-light);
+    }
+    textarea {
+      width: 100%;
+      min-height: 210px;
+      border: none;
+      background: transparent;
+      padding: 0.65rem;
+      font-family: inherit;
+      font-size: 0.97rem;
+      color: var(--text);
+      resize: vertical;
+      line-height: 1.6;
+    }
+    textarea:focus {
+      outline: none;
+    }
+    .dropzone:focus-within {
+      border-color: var(--green);
+    }
+
+    .drop-hint {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.45rem 0.65rem 0.25rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: var(--green);
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .file-input-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    .char-counter {
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+    }
+    .char-counter.over {
+      color: var(--text);
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+    }
+
+    .actions-bar {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .actions-left, .actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    /* Boutons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border-radius: 8px;
+      padding: 0.6rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s, border-color 0.15s, transform 0.05s;
+    }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--green);
+      color: var(--white);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--green-hover);
+    }
+
+    .btn-secondary {
+      background: var(--white);
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg);
+      border-color: #C9CEC8;
+    }
+
+    .btn-link {
+      background: transparent;
+      color: var(--green);
+      padding: 0.4rem 0.6rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .btn-link:hover:not(:disabled) {
+      background: var(--bg);
+    }
+
+    /* États : erreur, chargement, rappel */
+    .alert {
+      margin-top: 0.85rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      display: none;
+    }
+    .alert.visible { display: block; }
+    .alert-error {
+      background: var(--gold-light);
+      border: 1.5px solid var(--gold);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .alert-warning {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0;
+    }
+
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: var(--white);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Mise en page 2 colonnes après analyse */
+    .workspace {
+      display: none;
+      gap: 1.25rem;
+    }
+    .workspace.visible {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+      align-items: start;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Sélecteur Original / Masqué */
+    .segmented {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .segmented button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.35rem 0.8rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .segmented button[aria-pressed="true"] {
+      background: var(--green);
+      color: var(--white);
+    }
+
+    /* Document surligné / masqué */
+    .doc-view {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem;
+      min-height: 260px;
+      max-height: 560px;
+      overflow-y: auto;
+      font-size: 0.98rem;
+      line-height: 1.75;
+    }
+
+    .entity-mark {
+      display: inline;
+      padding: 0.12rem 0.32rem;
+      margin: 0 1px;
+      border-radius: 5px;
+      background: var(--gold-light);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      cursor: pointer;
+      transition: box-shadow 0.15s, opacity 0.15s;
+    }
+
+    .entity-mark.inactive {
+      background: var(--white);
+      border-color: var(--border);
+      color: var(--muted);
+      text-decoration: line-through;
+      opacity: 0.78;
+    }
+    .entity-mark.selected {
+      box-shadow: 0 0 0 2.5px var(--green);
+    }
+
+    .entity-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      margin-left: 0.32rem;
+      padding: 0.05rem 0.34rem;
+      border-radius: 4px;
+      background: var(--white);
+      border: 1px solid var(--gold);
+      color: var(--text);
+      vertical-align: middle;
+    }
+    .entity-mark.inactive .entity-tag {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .doc-footer {
+      margin-top: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Panneau droit : filtres + groupes */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1.5px solid var(--border);
+      background: var(--white);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill[aria-pressed="true"] {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: var(--text);
+    }
+
+    .groups-list {
+      display: grid;
+      gap: 0.9rem;
+      max-height: 560px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .group-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .group-title {
+      padding: 0.5rem 0.8rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .detection-row {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+      transition: background-color 0.12s;
+    }
+    .detection-row:last-child { border-bottom: none; }
+    .detection-row:hover { background: var(--bg); }
+    .detection-row.selected {
+      background: var(--gold-light);
+      box-shadow: inset 3px 0 0 var(--green);
+    }
+
+    .detection-main {
+      min-width: 0;
+    }
+    .detection-text {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Interrupteur accessible */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 38px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: #CBD1CC;
+      border-radius: 999px;
+      transition: background-color 0.15s;
+      cursor: pointer;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      height: 16px;
+      width: 16px;
+      left: 3px;
+      bottom: 3px;
+      background: var(--white);
+      border-radius: 50%;
+      transition: transform 0.15s;
+    }
+    .switch input:checked + .slider {
+      background: var(--green);
+    }
+    .switch input:checked + .slider::before {
+      transform: translateX(16px);
+    }
+    .switch input:focus-visible + .slider {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    .type-select {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.25rem 0.4rem;
+    }
+
+    .empty-state {
+      padding: 1.5rem 1rem;
+      text-align: center;
+      color: var(--muted);
+      background: var(--bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      font-size: 0.93rem;
+    }
+
+    @media (max-width: 900px) {
+      .workspace.visible {
+        grid-template-columns: 1fr;
+      }
+      .topbar-inner {
+        padding: 0.65rem 1rem;
+      }
+      main {
+        padding: 0 0.85rem;
+      }
+      .doc-view, .groups-list {
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="Accueil Discreta">
+        <img src="/static/discreta-logo.svg" alt="Discreta" />
+      </a>
+      <div class="privacy-badge">
+        <span class="privacy-dot" aria-hidden="true"></span>
+        <span>Aucun texte n’est conservé</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Rappel permanent -->
+    <div class="alert alert-warning" role="note">
+      <span aria-hidden="true">⚠</span>
+      <span>Relisez avant de partager : certaines informations peuvent échapper à la détection.</span>
+    </div>
+
+    <!-- Zone de saisie -->
+    <section class="card" aria-labelledby="titre-saisie">
+      <div class="input-header">
+        <div>
+          <h1 id="titre-saisie" class="input-title">Document à analyser (français ou anglais)</h1>
+          <div class="input-subtitle">Saisissez un texte ou déposez un fichier <code>.txt</code> encodé en UTF-8.</div>
+        </div>
+        <button type="button" id="btnExemple" class="btn btn-link">Essayer avec un exemple</button>
+      </div>
+
+      <div id="dropzone" class="dropzone">
+        <label for="texteInput" class="file-input-hidden">Texte à analyser</label>
+        <textarea
+          id="texteInput"
+          placeholder="Collez votre texte ici ou glissez-déposez un fichier .txt…"
+          aria-describedby="compteurTexte"
+        ></textarea>
+        <div class="drop-hint">
+          <div>
+            Glissez-déposez un fichier <code>.txt</code> ici ou
+            <label for="fichierInput" class="file-label" tabindex="0">choisir un fichier</label>
+            <input type="file" id="fichierInput" accept=".txt,text/plain" class="file-input-hidden" />
+          </div>
+          <span id="compteurTexte" class="char-counter">0 / 20 000 caractères</span>
+        </div>
+      </div>
+
+      <div class="actions-bar">
+        <div class="actions-left">
+          <button type="button" id="btnEffacer" class="btn btn-secondary">Effacer</button>
+        </div>
+        <div class="actions-right">
+          <button type="button" id="btnAnalyser" class="btn btn-primary">
+            <span id="analyserIcon" aria-hidden="true"></span>
+            <span id="analyserLabel">Analyser</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="erreurBox" class="alert alert-error" role="alert"></div>
+    </section>
+
+    <!-- Zone résultats en 2 colonnes -->
+    <section id="workspace" class="workspace" aria-label="Résultats de l'analyse">
+      <!-- Colonne gauche : document -->
+      <div class="card">
+        <div class="panel-header">
+          <h2 class="panel-title">Document</h2>
+          <div class="segmented" role="group" aria-label="Mode d'affichage du document">
+            <button type="button" id="btnVueOriginal" aria-pressed="true">Original</button>
+            <button type="button" id="btnVueMasque" aria-pressed="false">Masqué</button>
+          </div>
+        </div>
+
+        <div id="documentView" class="doc-view" tabindex="0" aria-live="polite"></div>
+
+        <div class="doc-footer">
+          <span class="input-subtitle" id="resumeMasquage"></span>
+          <div class="actions-right">
+            <button type="button" id="btnCopier" class="btn btn-secondary">Copier</button>
+            <button type="button" id="btnExporter" class="btn btn-primary">Exporter en .txt</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colonne droite : détections groupées -->
+      <aside class="card" aria-labelledby="titre-detections">
+        <div class="panel-header">
+          <h2 id="titre-detections" class="panel-title">Détections</h2>
+        </div>
+
+        <div id="filterPills" class="filter-pills" role="group" aria-label="Filtrer les catégories à masquer"></div>
+        <div id="groupsList" class="groups-list"></div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const LONGUEUR_MAX = 20000;
+      const TYPES = [
+        { id: "PER", label: "Personnes (PER)" },
+        { id: "ORG", label: "Organisations (ORG)" },
+        { id: "LOC", label: "Lieux (LOC)" },
+        { id: "EMAIL", label: "E-mails (EMAIL)" },
+        { id: "TELEPHONE", label: "Téléphones (TELEPHONE)" },
+        { id: "MISC", label: "Divers (MISC)" },
+      ];
+
+      const EXEMPLE_TEXTE =
+        "Bonjour,\n\n" +
+        "Salma Idrissi travaille chez Atlas Conseil à Tétouan (Maroc). " +
+        "Vous pouvez la joindre par e-mail à salma.idrissi@atlas-conseil.ma ou au +212 6 12 34 56 78.\n\n" +
+        "Please send the English report to John Smith at Microsoft in London before Friday. 😀";
+
+      const texteInput = document.getElementById("texteInput");
+      const fichierInput = document.getElementById("fichierInput");
+      const dropzone = document.getElementById("dropzone");
+      const fileLabel = document.querySelector(".file-label");
+      const compteurTexte = document.getElementById("compteurTexte");
+      const btnExemple = document.getElementById("btnExemple");
+      const btnEffacer = document.getElementById("btnEffacer");
+      const btnAnalyser = document.getElementById("btnAnalyser");
+      const analyserIcon = document.getElementById("analyserIcon");
+      const analyserLabel = document.getElementById("analyserLabel");
+      const erreurBox = document.getElementById("erreurBox");
+
+      const workspace = document.getElementById("workspace");
+      const btnVueOriginal = document.getElementById("btnVueOriginal");
+      const btnVueMasque = document.getElementById("btnVueMasque");
+      const documentView = document.getElementById("documentView");
+      const resumeMasquage = document.getElementById("resumeMasquage");
+      const btnCopier = document.getElementById("btnCopier");
+      const btnExporter = document.getElementById("btnExporter");
+      const filterPills = document.getElementById("filterPills");
+      const groupsList = document.getElementById("groupsList");
+
+      let texteCourant = "";
+      let entitesCourantes = [];
+      let categoriesActives = new Set(["PER", "ORG", "LOC", "EMAIL", "TELEPHONE"]); // MISC désactivé par défaut
+      let modeVue = "original"; // "original" | "masque"
+      let indexSelectionne = null;
+
+      function afficherErreur(msg) {
+        erreurBox.textContent = msg;
+        erreurBox.classList.add("visible");
+      }
+
+      function cacherErreur() {
+        erreurBox.textContent = "";
+        erreurBox.classList.remove("visible");
+      }
+
+      function traduireErreurHttp(status, detailApi) {
+        if (status === 413) {
+          return "Le texte dépasse la limite autorisée de 20 000 caractères. Réduisez-le avant de relancer l’analyse.";
+        }
+        if (status === 400) {
+          return detailApi || "Fichier invalide : seul un fichier .txt encodé en UTF-8 est accepté.";
+        }
+        if (status === 422) {
+          return "Le texte est vide : saisissez ou importez un contenu avant de lancer l’analyse.";
+        }
+        return detailApi || "Une erreur est survenue lors de l’analyse.";
+      }
+
+      function setChargement(actif) {
+        btnAnalyser.disabled = actif;
+        analyserIcon.className = actif ? "spinner" : "";
+        analyserLabel.textContent = actif ? "Analyse en cours…" : "Analyser";
+      }
+
+      function majCompteur() {
+        const len = texteInput.value.length;
+        compteurTexte.textContent = `${len.toLocaleString("fr-FR")} / 20 000 caractères`;
+        compteurTexte.classList.toggle("over", len > LONGUEUR_MAX);
+      }
+
+      // Construction du texte masqué via Array.from(texte) pour gérer émojis / UTF-16
+      function construireTexteMasque() {
+        const chars = Array.from(texteCourant);
+        const morceaux = [];
+        let curseur = 0;
+
+        for (const e of entitesCourantes) {
+          if (e.debut > curseur) {
+            morceaux.push(chars.slice(curseur, e.debut).join(""));
+          }
+          const estMasquee = e.actif && categoriesActives.has(e.type);
+          morceaux.push(estMasquee ? `[${e.type}]` : chars.slice(e.debut, e.fin).join(""));
+          curseur = e.fin;
+        }
+        if (curseur < chars.length) {
+          morceaux.push(chars.slice(curseur).join(""));
+        }
+        return morceaux.join("");
+      }
+
+      function selectionnerEntite(idx, origine) {
+        indexSelectionne = idx;
+        documentView.querySelectorAll(".entity-mark").forEach((el) => {
+          el.classList.toggle("selected", Number(el.dataset.idx) === idx);
+        });
+        groupsList.querySelectorAll(".detection-row").forEach((el) => {
+          el.classList.toggle("selected", Number(el.dataset.idx) === idx);
+        });
+
+        if (origine === "doc") {
+          const ligne = groupsList.querySelector(`.detection-row[data-idx="${idx}"]`);
+          if (ligne) ligne.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        } else if (origine === "panel") {
+          const mark = documentView.querySelector(`.entity-mark[data-idx="${idx}"]`);
+          if (mark) mark.scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+
+      function rendreDocument() {
+        documentView.replaceChildren();
+
+        if (modeVue === "masque") {
+          documentView.appendChild(document.createTextNode(construireTexteMasque()));
+          return;
+        }
+
+        const chars = Array.from(texteCourant);
+        const frag = document.createDocumentFragment();
+        let curseur = 0;
+
+        entitesCourantes.forEach((e, idx) => {
+          if (e.debut > curseur) {
+            frag.appendChild(document.createTextNode(chars.slice(curseur, e.debut).join("")));
+          }
+          const segment = chars.slice(e.debut, e.fin).join("");
+          const estMasquee = e.actif && categoriesActives.has(e.type);
+
+          const mark = document.createElement("span");
+          mark.className = "entity-mark" + (estMasquee ? "" : " inactive") + (indexSelectionne === idx ? " selected" : "");
+          mark.dataset.type = e.type;
+          mark.dataset.idx = String(idx);
+          mark.tabIndex = 0;
+          mark.setAttribute("role", "button");
+          mark.setAttribute("aria-label", `${segment}, catégorie ${e.type}, ${estMasquee ? "masquage actif" : "masquage désactivé"}`);
+
+          mark.appendChild(document.createTextNode(segment));
+
+          const tag = document.createElement("span");
+          tag.className = "entity-tag";
+          tag.textContent = e.type;
+          mark.appendChild(tag);
+
+          mark.addEventListener("click", () => selectionnerEntite(idx, "doc"));
+          mark.addEventListener("keydown", (ev) => {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              selectionnerEntite(idx, "doc");
+            }
+          });
+
+          frag.appendChild(mark);
+          curseur = e.fin;
+        });
+
+        if (curseur < chars.length) {
+          frag.appendChild(document.createTextNode(chars.slice(curseur).join("")));
+        }
+        documentView.appendChild(frag);
+      }
+
+      function rendreFiltres() {
+        filterPills.replaceChildren();
+        const comptes = Object.fromEntries(TYPES.map((t) => [t.id, 0]));
+        for (const e of entitesCourantes) {
+          comptes[e.type] = (comptes[e.type] || 0) + 1;
+        }
+
+        for (const t of TYPES) {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = "pill";
+          pill.dataset.type = t.id;
+          pill.setAttribute("aria-pressed", String(categoriesActives.has(t.id)));
+          pill.textContent = `${t.id} (${comptes[t.id] || 0})`;
+          pill.addEventListener("click", () => {
+            if (categoriesActives.has(t.id)) {
+              categoriesActives.delete(t.id);
+            } else {
+              categoriesActives.add(t.id);
+            }
+            toutRendre();
+          });
+          filterPills.appendChild(pill);
+        }
+      }
+
+      function rendreGroupes() {
+        groupsList.replaceChildren();
+        if (entitesCourantes.length === 0) {
+          const vide = document.createElement("div");
+          vide.className = "empty-state";
+          vide.textContent = "Aucune information personnelle détectée automatiquement dans ce document.";
+          groupsList.appendChild(vide);
+          return;
+        }
+
+        for (const t of TYPES) {
+          const items = entitesCourantes
+            .map((e, idx) => ({ e, idx }))
+            .filter(({ e }) => e.type === t.id);
+          if (items.length === 0) continue;
+
+          const bloc = document.createElement("div");
+          bloc.className = "group-block";
+
+          const titre = document.createElement("div");
+          titre.className = "group-title";
+          const titreNom = document.createElement("span");
+          titreNom.textContent = t.label;
+          const titreNb = document.createElement("span");
+          titreNb.textContent = `${items.length}`;
+          titre.append(titreNom, titreNb);
+          bloc.appendChild(titre);
+
+          for (const { e, idx } of items) {
+            const row = document.createElement("div");
+            row.className = "detection-row" + (indexSelectionne === idx ? " selected" : "");
+            row.dataset.idx = String(idx);
+
+            // Interrupteur
+            const sw = document.createElement("label");
+            sw.className = "switch";
+            sw.title = "Activer ou désactiver le masquage";
+            const cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = e.actif && categoriesActives.has(e.type);
+            cb.setAttribute("aria-label", `Masquer ${e.texte}`);
+            cb.addEventListener("click", (ev) => ev.stopPropagation());
+            cb.addEventListener("change", () => {
+              if (cb.checked && !categoriesActives.has(e.type)) {
+                categoriesActives.add(e.type);
+              }
+              e.actif = cb.checked;
+              toutRendre();
+            });
+            const slider = document.createElement("span");
+            slider.className = "slider";
+            sw.append(cb, slider);
+
+            // Texte
+            const main = document.createElement("div");
+            main.className = "detection-main";
+            const txt = document.createElement("div");
+            txt.className = "detection-text";
+            txt.textContent = e.texte;
+            main.appendChild(txt);
+
+            // Sélecteur de type
+            const sel = document.createElement("select");
+            sel.className = "type-select";
+            sel.setAttribute("aria-label", `Catégorie pour ${e.texte}`);
+            sel.addEventListener("click", (ev) => ev.stopPropagation());
+            for (const optType of TYPES) {
+              const opt = document.createElement("option");
+              opt.value = optType.id;
+              opt.textContent = optType.id;
+              if (optType.id === e.type) opt.selected = true;
+              sel.appendChild(opt);
+            }
+            sel.addEventListener("change", () => {
+              e.type = sel.value;
+              categoriesActives.add(e.type);
+              toutRendre();
+            });
+
+            row.addEventListener("click", () => selectionnerEntite(idx, "panel"));
+            row.append(sw, main, sel);
+            bloc.appendChild(row);
+          }
+          groupsList.appendChild(bloc);
+        }
+      }
+
+      function majResume() {
+        const total = entitesCourantes.length;
+        const masquees = entitesCourantes.filter((e) => e.actif && categoriesActives.has(e.type)).length;
+        resumeMasquage.textContent = `${masquees} élément${masquees > 1 ? "s" : ""} masqué${masquees > 1 ? "s" : ""} sur ${total} détection${total > 1 ? "s" : ""}.`;
+      }
+
+      function toutRendre() {
+        rendreDocument();
+        rendreFiltres();
+        rendreGroupes();
+        majResume();
+      }
+
+      function afficherResultats(texte, entites) {
+        texteCourant = texte;
+        entitesCourantes = entites.map((e) => ({ ...e, actif: true }));
+        indexSelectionne = null;
+        workspace.classList.add("visible");
+        toutRendre();
+      }
+
+      async function analyserTexte(texte) {
+        cacherErreur();
+        if (!texte || !texte.trim()) {
+          afficherErreur("Le texte est vide : saisissez ou importez un contenu avant de lancer l’analyse.");
+          return;
+        }
+        if (texte.length > LONGUEUR_MAX) {
+          afficherErreur("Le texte dépasse la limite autorisée de 20 000 caractères. Réduisez-le avant de relancer l’analyse.");
+          return;
+        }
+
+        setChargement(true);
+        try {
+          const resp = await fetch("/api/detecter", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ texte }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            afficherErreur(traduireErreurHttp(resp.status, data.detail));
+            return;
+          }
+          afficherResultats(texte, data.entites || []);
+        } catch (err) {
+          afficherErreur("Impossible de contacter le serveur. Vérifiez votre connexion et réessayez.");
+        } finally {
+          setChargement(false);
+        }
+      }
+
+      async function analyserFichier(fichier) {
+        cacherErreur();
+        if (!fichier) return;
+        if (!fichier.name.toLowerCase().endsWith(".txt")) {
+          afficherErreur("Seuls les fichiers au format .txt sont acceptés.");
+          return;
+        }
+
+        const formData = new FormData();
+        formData.append("fichier", fichier);
+        setChargement(true);
+        try {
+          const resp = await fetch("/api/detecter-fichier", { method: "POST", body: formData });
+          const data = await resp.json().catch(() => ({}));
+          if (!resp.ok) {
+            afficherErreur(traduireErreurHttp(resp.status, data.detail));
+            return;
+          }
+          const contenu = await fichier.text();
+          texteInput.value = contenu;
+          majCompteur();
+          afficherResultats(contenu, data.entites || []);
+        } catch (err) {
+          afficherErreur("Erreur lors de la lecture ou de l’envoi du fichier.");
+        } finally {
+          setChargement(false);
+          fichierInput.value = "";
+        }
+      }
+
+      // Événements
+      texteInput.addEventListener("input", majCompteur);
+
+      btnExemple.addEventListener("click", () => {
+        cacherErreur();
+        texteInput.value = EXEMPLE_TEXTE;
+        majCompteur();
+        texteInput.focus();
+      });
+
+      btnEffacer.addEventListener("click", () => {
+        cacherErreur();
+        texteInput.value = "";
+        texteCourant = "";
+        entitesCourantes = [];
+        indexSelectionne = null;
+        workspace.classList.remove("visible");
+        majCompteur();
+        texteInput.focus();
+      });
+
+      btnAnalyser.addEventListener("click", () => analyserTexte(texteInput.value));
+
+      fichierInput.addEventListener("change", () => {
+        analyserFichier(fichierInput.files[0]);
+      });
+
+      fileLabel.addEventListener("keydown", (ev) => {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          fichierInput.click();
+        }
+      });
+
+      ["dragenter", "dragover"].forEach((evt) => {
+        dropzone.addEventListener(evt, (ev) => {
+          ev.preventDefault();
+          dropzone.classList.add("dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach((evt) => {
+        dropzone.addEventListener(evt, (ev) => {
+          ev.preventDefault();
+          dropzone.classList.remove("dragover");
+        });
+      });
+      dropzone.addEventListener("drop", (ev) => {
+        const fichier = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+        if (fichier) analyserFichier(fichier);
+      });
+
+      btnVueOriginal.addEventListener("click", () => {
+        modeVue = "original";
+        btnVueOriginal.setAttribute("aria-pressed", "true");
+        btnVueMasque.setAttribute("aria-pressed", "false");
+        rendreDocument();
+      });
+      btnVueMasque.addEventListener("click", () => {
+        modeVue = "masque";
+        btnVueOriginal.setAttribute("aria-pressed", "false");
+        btnVueMasque.setAttribute("aria-pressed", "true");
+        rendreDocument();
+      });
+
+      btnCopier.addEventListener("click", async () => {
+        const masque = construireTexteMasque();
+        try {
+          await navigator.clipboard.writeText(masque);
+          const original = btnCopier.textContent;
+          btnCopier.textContent = "Copié !";
+          setTimeout(() => { btnCopier.textContent = original; }, 1600);
+        } catch (err) {
+          afficherErreur("Impossible de copier automatiquement dans le presse-papiers.");
+        }
+      });
+
+      btnExporter.addEventListener("click", () => {
+        const blob = new Blob([construireTexteMasque()], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "document_masque.txt";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      majCompteur();
+    })();
+  </script>
+</body>
+</html>
