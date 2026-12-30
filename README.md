@@ -39,14 +39,21 @@ une minute.
 ## Structure du dépôt
 
 ```
+app.py                       API FastAPI (/health, /api/detecter, /api/detecter-fichier) et page web
+static/                      page web (relecture, correction, masquage, export TXT), logo
 discreta/donnees.py          chargement WikiNEuRal, corrections, partitions fixes (utilisé par toute l'équipe)
+discreta/tokenizer.py        découpage en tokens avec positions ; masquage.py : masquage par positions
+discreta/regles.py           expressions régulières (e-mails, téléphones), via discreta/detection/
+discreta/data, models, training, inference.py   vocabulaire, BiLSTM, entraînement, prédiction
+modeles/bilstm/              poids, configuration et vocabulaire du BiLSTM déployé
 data/indices_train.json      les 100 000 phrases d'entraînement communes (graine 42)
 data/complementaire/         jeu fictif du contexte marocain (FR/EN) : test de généralisation
-notebooks/                   analyse exploratoire, résultats du CRF, jeu marocain (lecture commentée, figures)
+notebooks/                   analyse exploratoire, résultats du CRF, jeu marocain, entraînement du BiLSTM (Colab)
 crf/                         baseline CRF (caractéristiques + entraînement)
-analyse/                     scores seqeval par langue, analyse d'erreurs
-resultats/                   scores et analyses d'erreurs de chaque modèle
-tests/                       tests des données et tests de robustesse de l'API
+analyse/                     scores seqeval par langue, analyse d'erreurs (pour tout modèle)
+resultats/crf, resultats/bilstm   scores, analyses d'erreurs, courbes d'apprentissage
+rapport/                     rédaction et figures
+tests/                       tests unitaires, données, jeu marocain, robustesse de l'API
 docs/contrat_api.md          routes, formats et messages d'erreur de l'API
 Dockerfile, docker-compose.yml, render.yaml   conteneurisation et déploiement
 ```
@@ -104,6 +111,18 @@ python crf/entrainer_crf.py --nom c2_0.1 --evaluer-seulement --maroc   # jeu mar
 python analyse/erreurs_par_langue.py resultats/crf/c2_0.1_val_predictions.jsonl
 ```
 
+Réévaluer le BiLSTM déployé (vérifie le corpus, reproduit le F1 de validation, écrit les prédictions) puis
+analyser ses erreurs :
+```bash
+python -m discreta.training.evaluate
+python analyse/erreurs_par_langue.py resultats/bilstm/random_d05_test_predictions.jsonl
+```
+
+**Ce que montre l'analyse d'erreurs** (`rapport/05_analyse_erreurs_langue.md`). Le BiLSTM fait moins d'erreurs
+de type que le CRF, mais oublie trois fois plus d'entités (test : 5,6 % contre 1,5 % en français, 11,2 % contre
+3,7 % en anglais). Sur le jeu marocain, le CRF n'oublie aucune entité, le BiLSTM en oublie 23 sur 103 : les noms
+absents de son vocabulaire reçoivent un vecteur commun qui ne garde ni la casse ni les affixes.
+
 ---
 
 ## Tests
@@ -113,8 +132,12 @@ python -m pytest -v
 ```
 - `tests/test_donnees.py` : corrections BIO, absence de fuite entre l'entraînement et val/test ;
 - `tests/test_jeu_maroc.py` : étiquettes valides et positions exactes du jeu marocain ;
-- `tests/test_robustesse_api.py` : texte vide ou trop long, fichier illisible, accents, émojis, écriture arabe,
-  positions exactes, absence de journalisation du texte (ignorés tant que `app.py` n'existe pas).
+- `tests/test_robustesse_api.py` : 27 tests sur l'API (texte vide ou trop long, fichier illisible, accents,
+  émojis, écriture arabe, positions exactes, absence de journalisation du texte) ;
+- les autres fichiers testent le tokenizer, le masquage, les règles, le vocabulaire, le BiLSTM et l'entraînement.
+
+État au 30/12/2026 : 699 tests réussis, 1 ignoré (il exige un GPU). L'image Docker se construit et passe son
+contrôle de santé ; le service occupe environ 280 Mo une fois le modèle chargé.
 
 ---
 
@@ -123,5 +146,8 @@ python -m pytest -v
 - Les annotations de WikiNEuRal sont automatiques, donc imparfaites.
 - Le corpus ne contient aucune phrase sans entité : le modèle peut produire des fausses détections sur des textes ordinaires.
 - Les noms marocains sont peu représentés (« Maroc » apparaît dans 215 phrases françaises, « France » dans 2 683).
-- Les mots de passe et identifiants sans forme fixe ne sont pas détectés de façon fiable.
+- Le BiLSTM déployé reconnaît mal les noms absents de son vocabulaire, en particulier les noms marocains
+  (rappel PER de 0,22 sur le jeu marocain) : des noms de personnes peuvent rester visibles.
+- Les règles ne couvrent que les e-mails et les téléphones : numéros de CIN, mots de passe et identifiants
+  sans forme fixe ne sont pas détectés.
 - **Une relecture humaine reste indispensable avant tout partage.**

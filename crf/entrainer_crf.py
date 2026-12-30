@@ -73,7 +73,7 @@ for partition in ["val"] + (["test"] if args.test else []) + (["maroc"] if args.
     debut = time.time()
     predictions = [etiqueteur.tag(caracteristiques_phrase(e["tokens"])) for e in exemples]
     vitesse = len(exemples) / (time.time() - debut)
-    resultats = scores_par_langue(exemples, predictions)
+    resultats = scores_par_langue(exemples, predictions, reparer=False)  # prédictions évaluées telles quelles, comme le BiLSTM
     (sortie / f"{args.nom}_{partition}_scores.json").write_text(json.dumps(resultats, indent=2), encoding="utf8")
     with open(sortie / f"{args.nom}_{partition}_predictions.jsonl", "w", encoding="utf8") as f:
         for e, pr in zip(exemples, predictions):
